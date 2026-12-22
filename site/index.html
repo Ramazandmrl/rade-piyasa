@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr" data-tema="gece">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rade Piyasa</title>
+<meta name="description" content="Döviz, altın, coin ve Borsa İstanbul tek ekranda.">
+<meta name="theme-color" content="#0A1F44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rade Piyasa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/02-mavi.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="zemin" aria-hidden="true"></div>
+<header class="ust">
+  <img src="ikon/02-mavi.svg" alt="" width="44" height="44">
+  <div class="ad"><h1>Rade Piyasa</h1><p id="durum" role="status">Yükleniyor</p></div>
+  <button class="cam yuvar" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg></button>
+  <button class="cam yuvar guncelle" id="guncelle" aria-label="Güncelle"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9M3.500 4v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2M20.500 20v-5h-5"/></svg><span>Güncelle</span></button>
+</header>
+<nav id="basliklar" class="basliklar" aria-label="Ana başlıklar"></nav>
+<main id="piyasa">
+  <section class="sahne cam" id="sahne" aria-label="Seçili varlığın grafiği">
+    <div class="sahne-ust">
+      <div class="kimlik"><span class="rozet" id="sRozet"></span><div><h2 id="sAd"></h2><p id="sKod"></p></div></div>
+    <div class="secici" id="para" role="group" aria-label="Para birimi">
+      <button data-v="asil" title="Her varlık kendi para biriminde">Asıl</button><button data-v="TRY" title="Hepsi Türk lirası">₺</button><button data-v="USD" title="Hepsi dolar">$</button>
+    </div>
+      <div class="araclar">
+        <div class="secici" id="tip" role="group" aria-label="Grafik türü"><button data-v="alan">Alan</button><button data-v="ikiz">İki renk</button><button data-v="mum">Mum</button></div>
+        <button class="cam dugme" id="kiyas" aria-pressed="false">Kıyasla</button>
+        <button class="cam yuvar" id="tam" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="fiyat"><strong id="sFiyat">–</strong><span id="sDegisim" class="deg"></span><span id="sZaman"></span></div>
+    <div id="kiyasListe" class="kiyas" hidden></div>
+    <div id="kiyasSec" class="kiyas-sec" hidden><input id="kiyasAra" type="search" placeholder="Kıyaslamak için ara" aria-label="Kıyaslanacak varlığı ara" autocomplete="off"><div id="kiyasOneri" class="kaydir"></div></div>
+    <div class="grafik-kap"><div id="grafik"></div><p id="gNot" hidden></p><button class="cam dugme" id="sifirla" hidden>Tümünü göster</button></div>
+    <div class="aralik" id="aralik" role="group" aria-label="Zaman aralığı"></div>
+    <div class="alt-bilgi">
+      <dl><div><dt>En düşük</dt><dd id="sDus">–</dd></div><div><dt>En yüksek</dt><dd id="sYuk">–</dd></div></dl>
+      <label class="olsaydi"><input id="tutar" inputmode="numeric" value="10.000" aria-label="Yatırılan tutar"><span id="olsaydi"></span></label>
+    </div>
+    <div id="analiz" class="btablo analiz"></div>
+    <p class="aciklama" id="sNot" hidden></p>
+  </section>
+  <section class="pano">
+    <div class="gorunumler secici" id="gorunum" role="group" aria-label="Görünüm"><button data-v="harita">Harita</button><button data-v="liste">Liste</button><button data-v="kutular">Kutular</button><button data-v="yaris">Yarış</button><button data-v="tablo">Tablo</button></div>
+    <div class="pano-ust">
+      <div class="turler" id="turler" role="group" aria-label="Varlık türü"></div>
+      <button class="cam dugme" id="duzenle" aria-pressed="false">Düzenle</button>
+      <button class="cam dugme" id="yeniKlasor" hidden>+ Klasör</button>
+      <button class="yuvar ekle" id="ekle" aria-label="Varlık ekle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <div id="harita" class="harita" hidden><div class="harita-ust"><h2 id="hBaslik"></h2><div class="kaydir"><div class="secici" id="hYon" role="group" aria-label="Yön"><button data-v="art">Artanlar</button><button data-v="eks">Azalanlar</button></div><div class="secici" id="hKapsam" role="group" aria-label="Kapsam"><button data-v="hepsi">Tüm piyasa</button><button data-v="liste">Listem</button></div></div></div><div id="hAlan" class="h-alan"></div></div>
+    <div id="liste" class="liste cam" hidden></div>
+    <div id="kutular" class="kutular"></div>
+    <div id="yaris" class="yaris cam" hidden></div>
+    <div id="tablo" class="tablo cam" hidden></div>
+    <p class="dipnot">Grafikler ve hisseler Yahoo Finance'ten yaklaşık 5 dakikada bir gelir, borsa verisi 15 dakika gecikmelidir. Kur ve altında piyasa satış fiyatı, coinlerde Binance gösterilir. Kaynakları Ayarlar'dan değiştirebilirsin. Yatırım tavsiyesi değildir.</p>
+  </section>
+</main>
+<div id="bilgi" class="bilgi" hidden></div>
+<nav class="iskele cam" id="menu" aria-label="Sayfalar">
+  <a href="#piyasa"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Piyasa</a>
+  <a href="#fon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z"/></svg>Fonlar</a>
+  <a href="#arz"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Halka arz</a>
+  <a href="#enflasyon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Enflasyon</a>
+  <a href="#faiz"><svg viewBox="0 0 24 24"><path d="M19 5 5 19M7.500 9a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5ZM16.500 20a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg>Faiz</a>
+  <a href="#maas"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h4"/></svg>Maaş</a>
+</nav>
+<dialog id="pencere" class="pencere">
+  <div class="pencere-ust"><h2>Panoya ekle</h2><button class="cam dugme" id="kapat">Bitti</button></div>
+  <input id="ara" type="search" placeholder="Hisse, coin, döviz ya da altın ara" autocomplete="off" aria-label="Varlık ara">
+  <div class="turler" id="araTur" role="group" aria-label="Tür"></div>
+  <div id="sonuclar" class="sonuclar"></div>
+</dialog>
+<dialog id="detay" class="pencere genis-pencere"><div class="pencere-ust"><h2>Detay</h2><button class="cam dugme" id="detayKapat">Kapat</button></div></dialog>
+<dialog id="popup" class="pencere genis-pencere"><div class="pencere-ust"><h2 id="popupAd"></h2><button class="cam dugme" id="popupKapat">Kapat</button></div><div id="popupIc" class="popup-ic"></div></dialog>
+<dialog id="klasor" class="pencere"><div class="pencere-ust"><input id="klasorAd" aria-label="Klasör adı" maxlength="24"><button class="cam dugme" id="klasorKapat" autofocus>Kapat</button></div><div id="klasorIc" class="kutular"></div></dialog>
+<dialog id="ayar" class="pencere"><div class="pencere-ust"><h2>Ayarlar</h2><button class="cam dugme" id="ayarKapat">Kapat</button></div><div class="popup-ic">
+  <h3>Görünüm</h3><div class="secici" id="ayarTema" role="group" aria-label="Görünüm"><button data-v="gece">Gece</button><button data-v="gunduz">Gündüz</button></div>
+  <h3>Tema paleti</h3><div id="paletler" class="paletler"></div>
+  <h3>Renkleri tek tek seç</h3><div id="renkler" class="renkler"></div><button class="cam dugme" id="renkSifirla">Renkleri sıfırla</button>
+  <h3>Veri kaynağı</h3>
+  <label class="alan"><span>Döviz</span><select data-kaynak="kur"><option value="oto">Otomatik (en yeni olan)</option><option value="truncgil">Piyasa satış fiyatı (Truncgil Finans)</option><option value="yahoo">Yahoo Finance</option><option value="tcmb">TCMB günlük gösterge kuru</option></select></label>
+  <label class="alan"><span>Altın ve gümüş</span><select data-kaynak="altin"><option value="oto">Otomatik (piyasa satış fiyatı)</option><option value="truncgil">Piyasa satış fiyatı (Truncgil Finans)</option><option value="yahoo">Hesaplanan maden değeri (ons × dolar)</option></select></label>
+  <label class="alan"><span>Coin</span><select data-kaynak="coin"><option value="oto">Otomatik (Binance, 10 saniye)</option><option value="coinbase">Coinbase</option><option value="yahoo">Site verisi (5 dakika)</option></select></label>
+  <p class="not" id="kaynakDurum"></p><p class="not">Hisseler tek kaynaktan, Yahoo Finance'ten gelir ve 15 dakika gecikmelidir. Seçilen kaynağa ulaşılamazsa site verisi gösterilir.</p>
+  <h3>Yedek</h3><p class="not">Listen, klasörlerin ve renklerin bu cihazda saklanır. Başka cihaza dosyayla taşıyabilirsin.</p>
+  <div class="kaydir"><button class="cam dugme" id="yedekAl">Yedeği indir</button><button class="cam dugme" id="yedekYukle">Yedekten yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden></div>
+</div></dialog>
+<div id="bildirim" role="status"></div>
+<script src="ayar.js"></script>
+<script src="kutuphane/lightweight-charts.js"></script>
+<script src="ortak.js"></script>
+<script src="uygulama.js"></script>
+<script src="hesap.js"></script>
+<script src="bilgi.js"></script>
+<script src="fonarz.js"></script>
+</body>
+</html>

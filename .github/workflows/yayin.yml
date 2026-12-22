@@ -1,0 +1,83 @@
+name: Veriyi güncelle ve yayınla
+# 5 dakikada bir çalışır. GitHub zamanlanmış işleri geciktirebildiği için, hafta içi borsa saatlerinde
+# (TR 09:45-18:30) her çalışma 5 dakikayı doldurunca bir sonrakini kendisi başlatır.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - run: echo "BASLANGIC=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: echo "GUN=$(date -u +%F)" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: .onbellek/gunluk.json
+          key: gunluk-${{ env.GUN }}-${{ hashFiles('semboller.json', 'arac/veri-cek.mjs') }}
+      # Fon geçmişi, faiz ve halka arz birikimi her turda bir öncekinin üstüne eklenir
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .onbellek/fon.json
+            .onbellek/faiz.json
+            .onbellek/arz.json
+          key: birikim-${{ github.run_id }}
+          restore-keys: birikim-
+      - name: Fiyatları çek
+        run: node arac/veri-cek.mjs
+        env:
+          SITE_ADRESI: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Enflasyon ve faizleri çek
+        run: node arac/bilgi-cek.mjs
+        continue-on-error: true
+        env:
+          SITE_ADRESI: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Fonları ve halka arzları çek
+        run: |
+          node arac/fon-cek.mjs & a=$!
+          node arac/arz-cek.mjs & b=$!
+          wait $a; x=$?; wait $b; y=$?; exit $((x + y))
+        shell: bash {0}
+        continue-on-error: true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+      - id: d
+        uses: actions/deploy-pages@v4
+      - name: Zamanlamayı açık tut
+        # GitHub, 60 gün değişiklik olmayan depolarda zamanlamayı kapatır; bu çağrı süreyi yeniler.
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/yayin.yml/enable"
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Borsa saatlerinde sıradaki turu başlat
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(date -u +%H%M); g=$(date -u +%u)
+          if [ "$g" -le 5 ] && [ "$((10#$s))" -ge 645 ] && [ "$((10#$s))" -lt 1530 ]; then
+            k=$((300 - ($(date +%s) - BASLANGIC))); [ "$k" -gt 0 ] && sleep "$k"
+            gh workflow run yayin.yml -R "$GITHUB_REPOSITORY" --ref main
+          fi
