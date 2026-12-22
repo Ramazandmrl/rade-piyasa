@@ -635,6 +635,8 @@ function haritaKur(kap, l) {
   kap.innerHTML = l.length && w ? karele(l.map(x => ({ ...x, d: Math.abs(x.p) })), 0, 0, w, h).map(k => { const dar = k.w < 42 || k.h < 30, y = Math.max(10, Math.min(30, Math.sqrt(k.w * k.h) / 5.5, k.w / 5)); return `<button data-id="${k.id}" title="${kacir(k.uzun)} ${yuzdeYaz(k.p)}" aria-label="${kacir(k.uzun)} ${yuzdeYaz(k.p)}" style="--r:${k.renk};left:${k.x}px;top:${k.y}px;width:${Math.max(1, k.w - 4)}px;height:${Math.max(1, k.h - 4)}px;font-size:${y}px">${dar ? '' : `<b>${k.ad}</b><span>${yuzdeYaz(k.p)}</span>`}</button>`; }).join('') : '<p class="bos">Bu dönemde artan yok.</p>';
 }
 window.Rade = { D, harita: haritaKur, kaydet, bildir, varlik: id => V.get(id), detay, kisaAd, sade, ozet(k, x) { bilgiOzet[k] = x; if (V.size) baslikCiz(); }, sec: id => { location.hash = 'piyasa'; sec(id); } };
+const bagla = () => { const id = location.hash.match(/^#piyasa\/(\w+)$/)?.[1]; if (id && V.has(id)) { history.replaceState(null, '', '#piyasa'); sec(id); } };
+addEventListener('hashchange', bagla); { const t = setInterval(() => { if (V.size) { clearInterval(t); bagla(); } }, 300); }
 temaUygula();
 document.fonts?.ready.then(() => { grafik.applyOptions({ layout: { fontSize: 12 } }); });
 guncelle(false);

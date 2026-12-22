@@ -23,6 +23,7 @@
   <button class="cam yuvar" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg></button>
   <button class="cam yuvar guncelle" id="guncelle" aria-label="Güncelle"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9M3.500 4v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2M20.500 20v-5h-5"/></svg><span>Güncelle</span></button>
 </header>
+<div id="mansetKap"><section id="manset" class="manset" aria-label="Öne çıkan haberler" hidden></section></div>
 <nav id="basliklar" class="basliklar" aria-label="Ana başlıklar"></nav>
 <main id="piyasa">
   <section class="sahne cam" id="sahne" aria-label="Seçili varlığın grafiği">
@@ -68,6 +69,7 @@
 <div id="bilgi" class="bilgi" hidden></div>
 <nav class="iskele cam" id="menu" aria-label="Sayfalar">
   <a href="#piyasa"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Piyasa</a>
+  <a href="#haber"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h4"/></svg>Haberler</a>
   <a href="#fon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9zM16 3.500A9 9 0 0 1 20.500 8H16z"/></svg>Fonlar</a>
   <a href="#arz"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Halka arz</a>
   <a href="#enflasyon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Enflasyon</a>
@@ -92,6 +94,7 @@
   <label class="alan"><span>Altın ve gümüş</span><select data-kaynak="altin"><option value="oto">Otomatik (piyasa satış fiyatı)</option><option value="truncgil">Piyasa satış fiyatı (Truncgil Finans)</option><option value="yahoo">Hesaplanan maden değeri (ons × dolar)</option></select></label>
   <label class="alan"><span>Coin</span><select data-kaynak="coin"><option value="oto">Otomatik (Binance, 10 saniye)</option><option value="coinbase">Coinbase</option><option value="yahoo">Site verisi (5 dakika)</option></select></label>
   <p class="not" id="kaynakDurum"></p><p class="not">Hisseler tek kaynaktan, Yahoo Finance'ten gelir ve 15 dakika gecikmelidir. Seçilen kaynağa ulaşılamazsa site verisi gösterilir.</p>
+  <h3>Bildirimler</h3><p class="not">Hızlı fiyat hareketleri ve çok önemli haberler telefonuna gelsin.</p><button class="cam dugme" data-hbil>Bu cihazda aç</button>
   <h3>Yedek</h3><p class="not">Listen, klasörlerin ve renklerin bu cihazda saklanır. Başka cihaza dosyayla taşıyabilirsin.</p>
   <div class="kaydir"><button class="cam dugme" id="yedekAl">Yedeği indir</button><button class="cam dugme" id="yedekYukle">Yedekten yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden></div>
 </div></dialog>
@@ -103,5 +106,6 @@
 <script src="hesap.js"></script>
 <script src="bilgi.js"></script>
 <script src="fonarz.js"></script>
+<script src="haber.js"></script>
 </body>
 </html>

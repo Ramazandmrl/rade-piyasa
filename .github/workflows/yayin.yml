@@ -1,6 +1,6 @@
 name: Veriyi güncelle ve yayınla
-# 5 dakikada bir çalışır. GitHub zamanlanmış işleri geciktirebildiği için, hafta içi borsa saatlerinde
-# (TR 09:45-18:30) her çalışma 5 dakikayı doldurunca bir sonrakini kendisi başlatır.
+# 5 dakikada bir çalışır. GitHub zamanlanmış işleri geciktirebildiği için TR 06:00-24:00 arasında
+# her çalışma 5 dakikayı doldurunca bir sonrakini kendisi başlatır. Token harcamaz.
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -40,6 +40,8 @@ jobs:
             .onbellek/fon.json
             .onbellek/faiz.json
             .onbellek/arz.json
+            .onbellek/haber.json
+            .onbellek/uyari.json
           key: birikim-${{ github.run_id }}
           restore-keys: birikim-
       - name: Fiyatları çek
@@ -58,6 +60,17 @@ jobs:
           wait $a; x=$?; wait $b; y=$?; exit $((x + y))
         shell: bash {0}
         continue-on-error: true
+      - name: Haberleri çek
+        run: node arac/haber-cek.mjs
+        continue-on-error: true
+      - name: Uyarıları hazırla ve bildir
+        run: node arac/uyari.mjs
+        continue-on-error: true
+        env:
+          SITE_ADRESI: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          BILDIRIM: ${{ secrets.BILDIRIM }}
+          BILDIRIM_2: ${{ secrets.BILDIRIM_2 }}
+          BILDIRIM_3: ${{ secrets.BILDIRIM_3 }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -71,13 +84,14 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Borsa saatlerinde sıradaki turu başlat
+      - name: Gündüz sıradaki turu başlat
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          s=$(date -u +%H%M); g=$(date -u +%u)
-          if [ "$g" -le 5 ] && [ "$((10#$s))" -ge 645 ] && [ "$((10#$s))" -lt 1530 ]; then
+          s=$(date -u +%H%M)
+          # TR 06:00-24:00 = UTC 03:00-21:00; gece GitHub'ın kendi zamanlaması çalışır
+          if [ "$((10#$s))" -ge 300 ] && [ "$((10#$s))" -lt 2100 ]; then
             k=$((300 - ($(date +%s) - BASLANGIC))); [ "$k" -gt 0 ] && sleep "$k"
             gh workflow run yayin.yml -R "$GITHUB_REPOSITORY" --ref main
           fi

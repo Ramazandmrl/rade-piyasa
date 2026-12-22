@@ -217,8 +217,8 @@ async function yukle() {
   catch { if (!F) $('#bilgi').innerHTML = '<p class="bos">Bilgiler alınamadı. İnternet bağlantını kontrol edip sayfayı yenile.</p>'; }
 }
 function git() {
-  const s = location.hash.slice(1), yeni = ['enflasyon', 'faiz', 'maas', 'fon', 'arz'].includes(s) ? s : 'piyasa', d = yeni !== sayfa; sayfa = yeni;
-  document.body.dataset.sayfa = sayfa; $('#piyasa').hidden = $('#basliklar').hidden = sayfa !== 'piyasa'; $('#bilgi').hidden = sayfa === 'piyasa';
+  const s = location.hash.slice(1).split('/')[0], yeni = ['haber', 'enflasyon', 'faiz', 'maas', 'fon', 'arz'].includes(s) ? s : 'piyasa', d = yeni !== sayfa; sayfa = yeni;
+  document.body.dataset.sayfa = sayfa; $('#piyasa').hidden = $('#basliklar').hidden = $('#mansetKap').hidden = sayfa !== 'piyasa'; $('#bilgi').hidden = sayfa === 'piyasa';
   document.querySelectorAll('#menu a').forEach(a => a.hash.slice(1) === sayfa ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (sayfa !== 'piyasa') { ciz(); yukle(); } if (d) scrollTo(0, 0);
 }

@@ -47,3 +47,19 @@ Klasörü istediğin yere kopyala ve `site/index.html` dosyasını çift tıkla.
 - Programın tamamı bu klasördedir, başka yere dosya yazmaz.
 - Listen, klasörlerin ve renklerin kullandığın tarayıcıda saklanır. Program güncellenince silinmez. Başka cihaza Ayarlar > Yedek bölümünden taşınır.
 - Başka bir GitHub hesabına taşımak için klasörü yeni depoya yükle, Settings > Pages > Source kısmında "GitHub Actions" seç ve `site/ayar.js` içindeki yayın adresini değiştir.
+
+## Haberler ve ajan
+
+- **Haberler** sekmesinde Gündem, Ekonomi, Spor, Magazin, Siyaset, Yapay zeka ve Dünya başlıkları vardır. Gündem her başlığın en popülerlerini gösterir. Popülerlik, aynı haberi kaç sitenin verdiğine ve haberin yeniliğine göre hesaplanır.
+- Habere dokununca fotoğrafı, özeti ve diğer sitelerin aynı haberi nasıl yazdığı açılır. Haberin tam metni yayıncıya aittir; "Haberin tamamını oku" kaynağı açar.
+- **Ajan** sekmesinde araştırılan bütün siteler, durumları, uyarılar ve raporlar durur. Site eklemek için `arac/haber-kaynaklari.json` dosyasına ad ve adres yaz; RSS adresini robot gece taramasında kendisi arar.
+- Robot GitHub'da çalışır, yapay zeka kullanmaz, **token harcamaz**. TR 06:00-24:00 arasında yaklaşık 5 dakikada bir, gece GitHub'ın zamanlamasıyla (daha seyrek olabilir) çalışır. 00:00'dan sonraki ilk çalışmada bütün siteler yeniden taranır.
+- "Güncelle" düğmesi yayındaki en son veriyi getirir. Robotu o anda çalıştırmak için Ajan sekmesindeki "Ajanı şimdi çalıştır" GitHub sayfasını açar; orada "Run workflow"a bas.
+
+## Telefon bildirimleri
+
+1. iPhone'da uygulamayı önce Safari ile ana ekrana ekle ve oradan aç (iOS 16.4 ya da üstü).
+2. Ayarlar > Bildirimler > "Bu cihazda aç" düğmesine bas, izin ver, kodu kopyala.
+3. "GitHub'da aç" düğmesine bas; ad `BILDIRIM`, değer kopyaladığın kod. İkinci ve üçüncü cihaz için `BILDIRIM_2`, `BILDIRIM_3`.
+
+Kod gizlidir; depoya, sohbete ya da e-postaya yazma. Eşikler `arac/ajan-ayar.json` dosyasındadır (ör. dolar günde %2, altın %3, Bitcoin %6). Rapor 3 günde bir gelir.
