@@ -29,7 +29,7 @@ Kur, altın, coin, BIST, TEFAS fonları, halka arzlar, enflasyon, faiz ve maaş 
 | Fonlar | TEFAS | günde bir fiyat |
 | Halka arz ve SPK duyuruları | SPK, halkarz.com | 3 saat |
 | Maçlar ve puan durumu | ESPN (resmi olmayan açık veri), TheSportsDB | her tur |
-| Sosyal medya gündemi | trends24 (X), Google Trendler, Bluesky, Mastodon, Hacker News, Hugging Face | her tur |
+| Sosyal medya gündemi | trends24 ya da getdaytrends (X), Google Trendler, Bluesky, Mastodon, Hacker News, Hugging Face | her tur |
 | Enflasyon | TCMB (TÜİK verisi) | ayda bir |
 | Mevduat ve kredi faizleri | kamu1.net | 6 saat |
 

@@ -1,5 +1,5 @@
 // Gündem robotu: arama ve sosyal medyada öne çıkan konular. Yapay zekâ kullanmaz, token harcamaz.
-//   Google Trendler (RSS), X gündemi (trends24.in listesi), Bluesky, Mastodon, Hacker News ve Hugging Face'in herkese açık listeleri.
+//   Google Trendler (RSS), X gündemi (trends24.in, olmazsa getdaytrends.com listesi), Bluesky, Mastodon, Hacker News ve Hugging Face'in herkese açık listeleri.
 //   Instagram ve TikTok böyle bir liste yayımlamaz, Reddit robotlara kapalıdır; bunlar okunmaz.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const kok = new URL('../', import.meta.url), onb = new URL('.onbellek/gundem.json', kok);
@@ -11,12 +11,15 @@ const coz = s => s.replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(pa
 export const YZ = /yapay ze[kK][âa]|artificial intelligence|\b(A\.?I\.?|AGI|LLMs?|OpenAI|ChatGPT|GPT-?\d[\w.]*|Anthropic|Claude|Gemini|DeepSeek|Copilot|Midjourney|Perplexity|Mistral|xAI|Grok|Llama|Qwen|Hugging ?Face|Nvidia|Sora|agentic|machine learning|neural)\b/i;
 async function kaynak(k, f) { try { const l = await f(); if (!l.length) throw new Error('liste boş'); D.k[k] = { z: simdi, l }; } catch (e) { (D.k[k] ||= { z: 0, l: [] }).hata = e.cause?.code || e.message; console.log(`${k}: ${e.cause?.code || e.message}`); } }
 const x24 = async ulke => [...(await al(`https://trends24.in/${ulke}`)).match(/<ol class=["']?trend-card__list[^>]*>([\s\S]*?)<\/ol>/)[1].matchAll(/<a href="?([^" >]+)"?[^>]*>([\s\S]*?)<\/a>\s*<span class=["']?tweet-count["']? data-count=["']?(\d*)/g)].map(m => [coz(m[2]), 'https://x.com/search?q=' + encodeURIComponent(coz(m[2])), +m[3] || 0]);
+/* trends24 yanıt vermezse aynı listenin ikinci açık kaynağı */
+const gdt = async ulke => [...new Set([...(await al(`https://getdaytrends.com/${ulke}`)).matchAll(/<td class="main"><a[^>]*href="\/[^"]*trend\/[^"]*"[^>]*>([^<]+)<\/a>/g)].map(m => coz(m[1])))].slice(0, 50).map(b => [b, 'https://x.com/search?q=' + encodeURIComponent(b), 0]);
+const xAl = ulke => x24(ulke).catch(() => []).then(l => l.length ? l : gdt(ulke));
 await Promise.all([
   kaynak('google', async () => [...(await al('https://trends.google.com/trending/rss?geo=TR')).matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, x]) => {
     const e = (t, y = x) => coz(y.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1] || ''), h = x.match(/<ht:news_item>([\s\S]*?)<\/ht:news_item>/)?.[1] || '';
     for (const [, n] of x.matchAll(/<ht:news_item>([\s\S]*?)<\/ht:news_item>/g)) try { const s = new URL(e('ht:news_item_url', n)).host; const a = D.aday[s] ||= { ad: e('ht:news_item_source', n) || s, gun: [] }; if (!a.gun.includes(bugun)) a.gun.push(bugun); a.gun = a.gun.slice(-10); } catch {}
     const u = e('ht:news_item_url', h); return [e('title'), e('ht:approx_traffic'), e('ht:news_item_title', h), /^https:/.test(u) ? u : '', e('ht:news_item_source', h)]; })),
-  kaynak('x', () => x24('turkey/')), kaynak('xd', () => x24('')),
+  kaynak('x', () => xAl('turkey/')), kaynak('xd', () => xAl('')),
   kaynak('hn', async () => (await j('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60')).hits.filter(x => YZ.test(x.title)).map(x => [x.title, 'https://news.ycombinator.com/item?id=' + x.objectID, x.points, x.num_comments])),
   kaynak('bluesky', async () => (await j('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrendingTopics?limit=25')).topics.map(x => [x.displayName || x.topic, 'https://bsky.app' + x.link, x.description || ''])),
   kaynak('mastodon', async () => (await j('https://mastodon.social/api/v1/trends/links?limit=40')).map(x => [x.title, x.url, x.provider_name, +x.history?.[0]?.accounts || 0])),
