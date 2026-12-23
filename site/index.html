@@ -18,7 +18,7 @@
 <body>
 <div class="zemin" aria-hidden="true"></div>
 <header class="ust">
-  <img src="ikon/02-mavi.svg" alt="" width="44" height="44">
+  <button class="logo" data-ikoac aria-label="Uygulama ikonunu seç"><img src="ikon/02-mavi.svg" alt="" width="44" height="44"></button>
   <div class="ad"><h1>Rade Piyasa</h1><p id="durum" role="status">Yükleniyor</p></div>
   <button class="cam yuvar" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg></button>
   <button class="cam yuvar guncelle" id="guncelle" aria-label="Güncelle"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9M3.500 4v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2M20.500 20v-5h-5"/></svg><span>Güncelle</span></button>
@@ -87,6 +87,7 @@
 <dialog id="klasor" class="pencere"><div class="pencere-ust"><input id="klasorAd" aria-label="Klasör adı" maxlength="24"><button class="cam dugme" id="klasorKapat" autofocus>Kapat</button></div><div id="klasorIc" class="kutular"></div></dialog>
 <dialog id="ayar" class="pencere"><div class="pencere-ust"><h2>Ayarlar</h2><button class="cam dugme" id="ayarKapat">Kapat</button></div><div class="popup-ic">
   <h3>Görünüm</h3><div class="secici" id="ayarTema" role="group" aria-label="Görünüm"><button data-v="gece">Gece</button><button data-v="gunduz">Gündüz</button></div>
+  <h3>Uygulama ikonu</h3><button class="cam dugme" data-ikoac>İkon seç</button>
   <h3>Tema paleti</h3><div id="paletler" class="paletler"></div>
   <h3>Renkleri tek tek seç</h3><div id="renkler" class="renkler"></div><button class="cam dugme" id="renkSifirla">Renkleri sıfırla</button>
   <h3>Veri kaynağı</h3>
@@ -107,5 +108,6 @@
 <script src="bilgi.js"></script>
 <script src="fonarz.js"></script>
 <script src="haber.js"></script>
+<script src="ikon.js"></script>
 </body>
 </html>

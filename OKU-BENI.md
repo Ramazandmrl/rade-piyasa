@@ -63,3 +63,7 @@ Klasörü istediğin yere kopyala ve `site/index.html` dosyasını çift tıkla.
 3. "GitHub'da aç" düğmesine bas; ad `BILDIRIM`, değer kopyaladığın kod. İkinci ve üçüncü cihaz için `BILDIRIM_2`, `BILDIRIM_3`.
 
 Kod gizlidir; depoya, sohbete ya da e-postaya yazma. Eşikler `arac/ajan-ayar.json` dosyasındadır (ör. dolar günde %2, altın %3, Bitcoin %6). Rapor 3 günde bir gelir.
+
+## Uygulama ikonu
+
+Sol üstteki logoya ya da Ayarlar > "İkon seç" düğmesine dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
