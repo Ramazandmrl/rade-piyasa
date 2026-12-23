@@ -10,7 +10,7 @@ if (HEP[gelen] && ilk) uygula(gelen);
 else uygula(secili, true);
 function uygula(k, sessiz) {
   secili = k; if (!sessiz) try { localStorage.setItem('rade-piyasa-ikon', k); } catch {}
-  $('header.ust img').src = yol(k); const i = $('link[rel=icon]'); i.type = 'image/png'; i.href = yol(k); $('link[rel="apple-touch-icon"]')?.setAttribute('href', yol(k)); $('link[rel=manifest]')?.setAttribute('href', `ikon/k/${k}.webmanifest`);
+  $('header.ust img').src = $('.iko-satir img').src = yol(k); const i = $('link[rel=icon]'); i.type = 'image/png'; i.href = yol(k); $('link[rel="apple-touch-icon"]')?.setAttribute('href', yol(k)); $('link[rel=manifest]')?.setAttribute('href', `ikon/k/${k}.webmanifest`);
   if (self.caches && !sessiz) caches.open('rade-ikon').then(c => c.put('secili-ikon', new Response(yol(k)))).catch(() => {});
 }
 function ac() {

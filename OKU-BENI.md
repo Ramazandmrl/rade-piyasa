@@ -66,7 +66,7 @@ Kod gizlidir; depoya, sohbete ya da e-postaya yazma. Eşikler `arac/ajan-ayar.js
 
 ## Uygulama ikonu
 
-Ayarlar (dişli çark) > "İkon seç" düğmesine dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
+Ayarlar (dişli çark) > en üstteki "Uygulama ikonunu değiştir" satırına dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
 
 ## Sürüm
 
@@ -75,3 +75,13 @@ Sürüm numarası `site/ayar.js` dosyasındadır; uygulamada üstte ve Ayarlar'�
 ## Paylaş ve kur
 
 Ayarlar > "Paylaş ve kur" bölümünden uygulamayı WhatsApp, e-posta ya da bağlantı olarak gönder. Bağlantıyı açan kişi kendi cihazına göre kurulum adımlarını görür. "Paketi indir" programın tamamını zip olarak verir.
+
+## Bilgisayardaki klasör (Masaüstü > projeler > Rade-Piyasa)
+
+- **Rade Piyasa Aç.bat**: programı tarayıcıda açar. Veriler internetten gelir.
+- **Güncelle.bat**: önce klasörün o anki halini `Arsiv` klasörüne tarihli zip olarak koyar, sonra GitHub'daki en yeni sürümü alır.
+- **Arsiv**: eski sürümler. Güncelleme buraya yalnızca ekler, bir şey silmez.
+- **Yedek**: Ayarlar > "Yedeği indir" ile aldığın kişisel dosyaları buraya koy. Güncelleme bu klasöre dokunmaz.
+- **Taşıma**: klasörü olduğu gibi başka bilgisayara kopyala; kurulum gerekmez. Liste, tema ve ikon seçimin tarayıcıda saklandığı için yedek dosyanı "Yedekten yükle" ile aç.
+
+Kalıcı değişiklikler GitHub'daki depoda yapılır; klasördeki dosyalarda yaptığın değişiklik bir sonraki güncellemede yenisiyle değişir, eski hali `Arsiv` içinde kalır.
