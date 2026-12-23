@@ -18,6 +18,12 @@ if (simdi - D.bakis > 3 * 3600) {
     if (l.length < 5) throw new Error('liste okunamadı');
     D.basvuru = l.sort((x, y) => x[1] < y[1] ? 1 : -1); D.spk = simdi;
   } catch (e) { tamam = false; console.log('SPK listesi alınamadı:', e.message); }
+  try { // SPK'nın ana sayfasındaki bülten ve duyurular
+    const h = await al('https://spk.gov.tr'), l = [], v = new Set(), AYK = ['oca', 'şub', 'mar', 'nis', 'may', 'haz', 'tem', 'ağu', 'eyl', 'eki', 'kas', 'ara'], coz = x => duz(x).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"');
+    for (const [, u, ic] of h.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) { const m = coz(ic).match(/^(\d{1,2}) (\p{L}{3})\p{L}* (?:(\d{4}) \p{L}+ )?(.{8,})$/u), i = m ? AYK.indexOf(m[2].toLocaleLowerCase('tr')) : -1; if (i < 0) continue; const a = new URL(u.trim(), 'https://spk.gov.tr').href; if (v.has(a)) continue; v.add(a);
+      const b = new Date(Date.now() + 108e5), yil = m[3] || (i > b.getUTCMonth() ? b.getUTCFullYear() - 1 : b.getUTCFullYear()); l.push([`${yil}-${String(i + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`, m[4].slice(0, 160), a, /bülten/i.test(m[4]) ? 1 : 0]); }
+    if (!l.length) throw new Error('duyuru okunamadı'); D.duyuru = l.sort((x, y) => x[0] < y[0] ? 1 : -1).slice(0, 20);
+  } catch (e) { console.log('SPK duyuruları alınamadı:', e.message); }
   try {
     const y = new Date().getUTCFullYear(), say = D.bakis ? [[y, 1]] : [[y, 1], [y, 2], [y, 3], [y - 1, 1], [y - 1, 2]], bul = [];
     for (const [yil, n] of say) {
@@ -71,5 +77,5 @@ await hepsi(sira, 1, async ([k, x]) => {
 for (const [k, x] of Object.entries(D.arz)) arz.push({ k, ...x, ...(D.perf[k] || {}), z: undefined });
 await writeFile(onb, JSON.stringify(D));
 arz.sort((x, y) => (y.ilk || '9999') < (x.ilk || '9999') ? -1 : 1);
-await writeFile(hedef, JSON.stringify({ uretim: simdi, spk: D.spk || 0, basvuru: D.basvuru, arz }));
+await writeFile(hedef, JSON.stringify({ uretim: simdi, spk: D.spk || 0, basvuru: D.basvuru, duyuru: D.duyuru || [], arz }));
 console.log(`${D.basvuru.length} başvuru, ${arz.length} arz, ${arz.filter(x => x.getiri != null).length} performans hesaplandı.`);

@@ -2,6 +2,6 @@
  "aciklama": "Bildirim eşikleri. gun: günlük değişim yüzdesi, saat: son bir saatteki değişim yüzdesi. Aynı varlık aynı yönde günde bir kez bildirilir.",
  "piyasa": { "kur": { "gun": 2, "saat": 1 }, "altin": { "gun": 3, "saat": 1.5 }, "coin": { "gun": 12, "saat": 5 }, "bist": { "gun": 9.5, "saat": 6 } },
  "ozel": { "BTC": { "gun": 6, "saat": 3 }, "ETH": { "gun": 8, "saat": 4 }, "XU100": { "gun": 3, "saat": 2 }, "XU030": { "gun": 3, "saat": 2 } },
- "haber": { "kritikSite": 4, "genelSite": 9, "enFazlaGunluk": 6 },
+ "haber": { "kritikSite": 4, "genelSite": 9, "sonDakikaSite": 10, "sonDakikaSaat": 6, "enFazlaGunluk": 6 },
  "raporGun": 3
 }

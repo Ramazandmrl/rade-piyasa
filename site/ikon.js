@@ -22,7 +22,7 @@ ${GRUP.map(([b, l]) => `<h3>${b}</h3><div class="ikolar" role="group" aria-label
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-iko]'); if (b) { uygula(b.dataset.iko); document.querySelectorAll('[data-iko]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ikoBuyuk').src = yol(secili, '512.webp'); $('#ikoAd').textContent = HEP[secili]; Rade.bildir(HEP[secili] + ' ikonu seçildi'); return; }
-  if (e.target.closest('[data-ikoac]')) { $('#ayar').close(); ac(); }
+  if (e.target.closest('[data-ikoac]')) { if ($('#ayar').open) $('#ayar').close(); ac(); }
 });
 const adres = () => { if (location.hash === '#ikon') { history.replaceState(null, '', location.pathname); scrollTo(0, 0); ac(); } }; addEventListener('hashchange', adres); adres();
 })();

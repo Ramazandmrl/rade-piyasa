@@ -14,7 +14,9 @@ Kur, altın, coin, BIST, TEFAS fonları, halka arzlar, enflasyon, faiz ve maaş 
 - **Detay:** Herhangi bir kutuya dokununca pencere açılır. "Kıyasla" ile 4 varlık yan yana gelir.
 - **Kutuları taşıma:** Kutular görünümünde bir kutuya basılı tut, sonra sürükle. Bir kutuyu ötekinin ortasına bırakınca klasör olur. Sağ alt köşeden çekince büyür. İşin bitince "Bitti"ye bas.
 - **Ekleme:** Pembe artı düğmesi.
-- **Ayarlar:** Tema paleti, tek tek renkler, gece/gündüz, veri kaynakları ve yedek.
+- **Üst çubuk:** Logo, Ayarlar, Güncelle, Düzen ve sayfanın alt başlıkları aşağı kaydırınca ekranda kalır.
+- **Düzen (en sağdaki simge):** "Bu düzeni kaydet", "Kayıtlı düzene dön" ve "Standarda dön". Standarda dönmek kaydettiğin düzeni silmez.
+- **Ayarlar:** En üstte sürüm ve ikon; altında tema, sayfa ayarları, veri kaynağı, bildirim, paylaşma, yedek ve program künyesi.
 - **Güncelle:** Yayınlanan son veriyi ve canlı fiyatları hemen getirir.
 
 ## Veriler nereden geliyor
@@ -25,7 +27,9 @@ Kur, altın, coin, BIST, TEFAS fonları, halka arzlar, enflasyon, faiz ve maaş 
 | Döviz ve altın satış fiyatı | Truncgil Finans (ya da TCMB, Yahoo) | sayfa açıkken 1 dakika |
 | Coin | Binance (ya da Coinbase) | 10 saniye |
 | Fonlar | TEFAS | günde bir fiyat |
-| Halka arz | SPK, halkarz.com | 3 saat |
+| Halka arz ve SPK duyuruları | SPK, halkarz.com | 3 saat |
+| Maçlar ve puan durumu | ESPN (resmi olmayan açık veri), TheSportsDB | her tur |
+| Sosyal medya gündemi | trends24 (X), Google Trendler, Bluesky, Mastodon, Hacker News, Hugging Face | her tur |
 | Enflasyon | TCMB (TÜİK verisi) | ayda bir |
 | Mevduat ve kredi faizleri | kamu1.net | 6 saat |
 
@@ -51,6 +55,11 @@ Klasörü istediğin yere kopyala ve `site/index.html` dosyasını çift tıkla.
 ## Haberler ve ajan
 
 - **Haberler** sekmesinde Gündem, Ekonomi, Spor, Magazin, Siyaset, Yapay zeka ve Dünya başlıkları vardır. Gündem her başlığın en popülerlerini gösterir. Popülerlik, aynı haberi kaç sitenin verdiğine ve haberin yeniliğine göre hesaplanır.
+- **Son dakika:** Aynı haber en az 10 ayrı sitede çıkınca haber ve piyasa sayfalarının en üstünde şerit olarak görünür. Eşik `arac/ajan-ayar.json` içindeki `sonDakikaSite` değeridir.
+- **Spor:** Futbol, Basketbol, NBA ve Diğer sporlar. Lig seçince puan durumu ve maçlar, maça ya da takıma dokununca ayrıntı açılır.
+- **Magazin ve Siyaset:** "Dünyadan" bölümü yabancı kaynakları da gösterir; İngilizce haberler çevrilmez ve işaretlenir.
+- **Piyasa sayfası** yalnız piyasa haberlerini gösterir. Fon, halka arz, enflasyon, faiz ve maaş sayfalarının altında kendi konularının haberleri vardır.
+- Robot, gündemde iki ayrı gün gördüğü yeni haber sitelerini robots.txt izin veriyorsa listeye kendisi ekler.
 - Habere dokununca fotoğrafı, özeti ve diğer sitelerin aynı haberi nasıl yazdığı açılır. Haberin tam metni yayıncıya aittir; "Haberin tamamını oku" kaynağı açar.
 - **Ajan** sekmesinde araştırılan bütün siteler, durumları, uyarılar ve raporlar durur. Site eklemek için `arac/haber-kaynaklari.json` dosyasına ad ve adres yaz; RSS adresini robot gece taramasında kendisi arar.
 - Robot GitHub'da çalışır, yapay zeka kullanmaz, **token harcamaz**. TR 06:00-24:00 arasında yaklaşık 5 dakikada bir, gece GitHub'ın zamanlamasıyla (daha seyrek olabilir) çalışır. 00:00'dan sonraki ilk çalışmada bütün siteler yeniden taranır.
@@ -66,11 +75,11 @@ Kod gizlidir; depoya, sohbete ya da e-postaya yazma. Eşikler `arac/ajan-ayar.js
 
 ## Uygulama ikonu
 
-Ayarlar (dişli çark) > en üstteki "Uygulama ikonunu değiştir" satırına dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
+Ayarlar > en üstteki "İkonu değiştir" düğmesine dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
 
 ## Sürüm
 
-Sürüm numarası `site/ayar.js` dosyasındadır; uygulamada üstte ve Ayarlar'ın en altında yazar.
+Sürüm numarası `site/ayar.js` dosyasındadır; uygulamada üst çubukta ve Ayarlar'ın en üstünde yazar.
 
 ## Paylaş ve kur
 

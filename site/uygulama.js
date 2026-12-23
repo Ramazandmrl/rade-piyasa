@@ -523,7 +523,7 @@ function ayarCiz() {
   const mini = (pal, gece) => { const h = PALET[pal][1], p = h ? h.split(' ').map(x => '#' + x) : ['#0A1F44', '#0D3E7C', '#1579E6', '#00C2FF', '#B9DEFF', '#EAF6FF'], k = h ? [p[2], p[3], p[4], p[3], p[4], p[2]] : CANLI, v = gece ? p[3] : p[2];
     return `<span class="mini-ekran" style="--mz:${gece ? p[0] : p[5]};--mg:${gece ? p[1] : p[4]};--my:${gece ? p[5] : p[0]};--mv:${v};--mk:${gece ? '#ffffff24' : '#fff'}"><i class="mu"><b></b><u></u></i><i class="mt">${k.map(x => `<b style="background:${x}"></b>`).join('')}</i><i class="mc"><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M2 21 18 15 32 18 48 9 64 13 80 5 98 3"/></svg></i></span>`; };
   $('#ayarTema').innerHTML = [['gece', 'Gece', 'Koyu zemin'], ['gunduz', 'Gündüz', 'Açık zemin']].map(([k, a, n]) => `<button data-v="${k}" aria-pressed="${D.tema === k}">${mini(D.palet, k === 'gece')}<span><b>${a}</b><small>${n}</small></span></button>`).join('');
-  $('#surum').textContent = `Rade Piyasa, sürüm ${AYAR.surum} (${AYAR.surumTarihi})`;
+  $('#surum').textContent = `Sürüm ${AYAR.surum}, ${AYAR.surumTarihi}`;
   $('#paletler').innerHTML = Object.entries(PALET).map(([k, [ad]]) => `<button data-palet="${k}" aria-pressed="${D.palet === k}">${mini(k, g)}<span><b>${ad}</b></span></button>`).join('');
   $('#renkler').innerHTML = RENKLER.map(([k, ad]) => `<label><input type="color" data-renk="${k}" value="${tamHex(k)}"><span>${ad}</span></label>`).join('');
   document.querySelectorAll('[data-kaynak]').forEach(s => { s.value = D.kaynak[s.dataset.kaynak]; });
@@ -536,7 +536,7 @@ $('#ayarAc').onclick = () => { ayarCiz(); $('#ayar').showModal(); }; $('#ayarKap
 $('#logo').onclick = () => { const a = $('.ust').classList.toggle('adli'); $('#logo').setAttribute('aria-expanded', a); };
 document.addEventListener('click', e => { if (e.target.closest('[data-ayarac]')) { $('#popup').close(); $('#ayarAc').click(); } });
 $('#ayar').addEventListener('click', e => {
-  if (e.target === $('#ayar')) return $('#ayar').close(); const b = e.target.closest('button'); if (!b) return;
+  if (e.target === $('#ayar')) return $('#ayar').close(); const b = e.target.closest('button'); if (!b || b.dataset.aygit) return;
   if (b.dataset.palet) { D.palet = b.dataset.palet; D.renkler = {}; } else if (b.dataset.v) D.tema = b.dataset.v; else if (b.id === 'renkSifirla') { D.palet = 'canli'; D.renkler = {}; } else return; temaDegis(); ayarCiz();
 });
 let rz; $('#ayar').addEventListener('input', e => { const t = e.target; if (t.dataset.renk) { D.renkler[t.dataset.renk] = t.value; clearTimeout(rz); rz = setTimeout(temaDegis, 90); } });

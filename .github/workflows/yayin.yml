@@ -45,6 +45,8 @@ jobs:
             .onbellek/arz.json
             .onbellek/haber.json
             .onbellek/uyari.json
+            .onbellek/spor.json
+            .onbellek/gundem.json
           key: birikim-${{ github.run_id }}
           restore-keys: birikim-
       - name: Fiyatları çek
@@ -63,8 +65,13 @@ jobs:
           wait $a; x=$?; wait $b; y=$?; exit $((x + y))
         shell: bash {0}
         continue-on-error: true
-      - name: Haberleri çek
-        run: node arac/haber-cek.mjs
+      - name: Gündemi, haberleri ve spor verisini çek
+        run: |
+          node arac/spor-cek.mjs & s=$!
+          node arac/gundem-cek.mjs
+          node arac/haber-cek.mjs; h=$?
+          wait $s; exit $((h + $?))
+        shell: bash {0}
         continue-on-error: true
       - name: Uyarıları hazırla ve bildir
         run: node arac/uyari.mjs
