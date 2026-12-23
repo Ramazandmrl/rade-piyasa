@@ -18,6 +18,7 @@ window.fetch = async (u, s) => { const k = String(u).match(/(?:^|\\/)(veri\\/[^?
 // Önizleme çerçevesinde # bağlantıları üst sayfaya gitmesin
 document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a && location.protocol === 'about:') { e.preventDefault(); location.hash = a.getAttribute('href'); } });
 const rs = history.replaceState.bind(history); history.replaceState = (...x) => { try { rs(...x); } catch {} }; }`;
+h = degis(h, '</title>', '</title>\n<meta name="claude:search" content="Türkçe piyasa ve haber uygulaması: döviz, altın, coin, BIST, fonlar, halka arz, enflasyon, faiz, maaş hesapları ve günün haberleri. Koyu lacivert zeminde renkli cam kutular ve grafikler. Midas benzeri borsa takip ekranı, currency and stock tracker.">');
 let ilk = true;
 for (const m of [...h.matchAll(/<script src="([^"]+)"><\/script>/g)]) { h = degis(h, m[0], (ilk ? js(kopru) : '') + js(await oku(m[1]))); ilk = false; }
 await writeFile(process.argv[2] || 'Rade-Piyasa.html', h);
