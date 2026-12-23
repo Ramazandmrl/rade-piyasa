@@ -66,4 +66,12 @@ Kod gizlidir; depoya, sohbete ya da e-postaya yazma. Eşikler `arac/ajan-ayar.js
 
 ## Uygulama ikonu
 
-Sol üstteki logoya ya da Ayarlar > "İkon seç" düğmesine dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
+Ayarlar (dişli çark) > "İkon seç" düğmesine dokun; 45 ikondan birini seç. Ana ekrana eklemeden önce seçersen telefon simgesi de o olur.
+
+## Sürüm
+
+Sürüm numarası `site/ayar.js` dosyasındadır; uygulamada üstte ve Ayarlar'ın en altında yazar.
+
+## Paylaş ve kur
+
+Ayarlar > "Paylaş ve kur" bölümünden uygulamayı WhatsApp, e-posta ya da bağlantı olarak gönder. Bağlantıyı açan kişi kendi cihazına göre kurulum adımlarını görür. "Paketi indir" programın tamamını zip olarak verir.

@@ -18,10 +18,10 @@
 <body>
 <div class="zemin" aria-hidden="true"></div>
 <header class="ust">
-  <button class="logo" data-ikoac aria-label="Uygulama ikonunu seç"><img src="ikon/02-mavi.svg" alt="" width="44" height="44"></button>
+  <button class="logo" id="logo" aria-label="Rade Piyasa adını göster" aria-expanded="false"><img src="ikon/02-mavi.svg" alt="" width="44" height="44"></button>
   <div class="ad"><h1>Rade Piyasa</h1><p id="durum" role="status">Yükleniyor</p></div>
-  <button class="cam yuvar" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg></button>
-  <button class="cam yuvar guncelle" id="guncelle" aria-label="Güncelle"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9M3.500 4v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2M20.500 20v-5h-5"/></svg><span>Güncelle</span></button>
+  <button class="cam dugme ust-dugme" id="ayarAc" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><path d="M12.220 2h-.440a2 2 0 0 0-2 2v.180a2 2 0 0 1-1 1.730l-.430.250a2 2 0 0 1-2 0l-.150-.080a2 2 0 0 0-2.730.730l-.220.380a2 2 0 0 0 .730 2.730l.150.100a2 2 0 0 1 1 1.720v.510a2 2 0 0 1-1 1.740l-.150.090a2 2 0 0 0-.730 2.730l.220.380a2 2 0 0 0 2.730.730l.150-.080a2 2 0 0 1 2 0l.430.250a2 2 0 0 1 1 1.730V20a2 2 0 0 0 2 2h.440a2 2 0 0 0 2-2v-.180a2 2 0 0 1 1-1.730l.430-.250a2 2 0 0 1 2 0l.150.080a2 2 0 0 0 2.730-.730l.220-.390a2 2 0 0 0-.730-2.730l-.150-.080a2 2 0 0 1-1-1.740v-.500a2 2 0 0 1 1-1.740l.150-.090a2 2 0 0 0 .730-2.730l-.220-.380a2 2 0 0 0-2.730-.730l-.150.080a2 2 0 0 1-2 0l-.430-.250a2 2 0 0 1-1-1.730V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Ayarlar</span></button>
+  <div class="gunc-kap"><button class="cam dugme ust-dugme guncelle" id="guncelle"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.300-4L3.500 9M3.500 4v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2M20.500 20v-5h-5"/></svg><span>Güncelle</span></button><time id="sonGunc" title="En son güncelleme"></time></div>
 </header>
 <div id="mansetKap"><section id="manset" class="manset" aria-label="Öne çıkan haberler" hidden></section></div>
 <nav id="basliklar" class="basliklar" aria-label="Ana başlıklar"></nav>
@@ -86,18 +86,20 @@
 <dialog id="popup" class="pencere genis-pencere"><div class="pencere-ust"><h2 id="popupAd"></h2><button class="cam dugme" id="popupKapat">Kapat</button></div><div id="popupIc" class="popup-ic"></div></dialog>
 <dialog id="klasor" class="pencere"><div class="pencere-ust"><input id="klasorAd" aria-label="Klasör adı" maxlength="24"><button class="cam dugme" id="klasorKapat" autofocus>Kapat</button></div><div id="klasorIc" class="kutular"></div></dialog>
 <dialog id="ayar" class="pencere"><div class="pencere-ust"><h2>Ayarlar</h2><button class="cam dugme" id="ayarKapat">Kapat</button></div><div class="popup-ic">
-  <h3>Görünüm</h3><div class="secici" id="ayarTema" role="group" aria-label="Görünüm"><button data-v="gece">Gece</button><button data-v="gunduz">Gündüz</button></div>
-  <h3>Uygulama ikonu</h3><button class="cam dugme" data-ikoac>İkon seç</button>
-  <h3>Tema paleti</h3><div id="paletler" class="paletler"></div>
+  <h3>Görünüm</h3><div class="temalar iki" id="ayarTema" role="group" aria-label="Görünüm"></div>
+  <h3>Renk teması</h3><div id="paletler" class="temalar" role="group" aria-label="Renk teması"></div>
   <h3>Renkleri tek tek seç</h3><div id="renkler" class="renkler"></div><button class="cam dugme" id="renkSifirla">Renkleri sıfırla</button>
+  <h3>Uygulama ikonu</h3><button class="cam dugme" data-ikoac>İkon seç</button>
   <h3>Veri kaynağı</h3>
   <label class="alan"><span>Döviz</span><select data-kaynak="kur"><option value="oto">Otomatik (en yeni olan)</option><option value="truncgil">Piyasa satış fiyatı (Truncgil Finans)</option><option value="yahoo">Yahoo Finance</option><option value="tcmb">TCMB günlük gösterge kuru</option></select></label>
   <label class="alan"><span>Altın ve gümüş</span><select data-kaynak="altin"><option value="oto">Otomatik (piyasa satış fiyatı)</option><option value="truncgil">Piyasa satış fiyatı (Truncgil Finans)</option><option value="yahoo">Hesaplanan maden değeri (ons × dolar)</option></select></label>
   <label class="alan"><span>Coin</span><select data-kaynak="coin"><option value="oto">Otomatik (Binance, 10 saniye)</option><option value="coinbase">Coinbase</option><option value="yahoo">Site verisi (5 dakika)</option></select></label>
   <p class="not" id="kaynakDurum"></p><p class="not">Hisseler tek kaynaktan, Yahoo Finance'ten gelir ve 15 dakika gecikmelidir. Seçilen kaynağa ulaşılamazsa site verisi gösterilir.</p>
+  <h3>Paylaş ve kur</h3><p class="not">Uygulamayı birine gönder. Bağlantıyı açan kişi kendi telefonuna göre kurulum adımlarını görür.</p><div id="paylas" class="paylas"></div>
   <h3>Bildirimler</h3><p class="not">Hızlı fiyat hareketleri ve çok önemli haberler telefonuna gelsin.</p><button class="cam dugme" data-hbil>Bu cihazda aç</button>
   <h3>Yedek</h3><p class="not">Listen, klasörlerin ve renklerin bu cihazda saklanır. Başka cihaza dosyayla taşıyabilirsin.</p>
   <div class="kaydir"><button class="cam dugme" id="yedekAl">Yedeği indir</button><button class="cam dugme" id="yedekYukle">Yedekten yükle</button><input type="file" id="yedekDosya" accept=".json,application/json" hidden></div>
+  <p class="not surum" id="surum"></p>
 </div></dialog>
 <div id="bildirim" role="status"></div>
 <script src="ayar.js"></script>
@@ -109,5 +111,6 @@
 <script src="fonarz.js"></script>
 <script src="haber.js"></script>
 <script src="ikon.js"></script>
+<script src="paylas.js"></script>
 </body>
 </html>

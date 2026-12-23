@@ -15,7 +15,7 @@ function uygula(k, sessiz) {
 }
 function ac() {
   $('#popupAd').textContent = 'Uygulama ikonu';
-  $('#popupIc').innerHTML = `<div class="iko-on"><img id="ikoBuyuk" src="${yol(secili, '512.webp')}" alt=""><div><h3 id="ikoAd">${HEP[secili]}</h3><p class="not">Beğendiğine dokun, hemen değişir.</p></div></div>
+  $('#popupIc').innerHTML = `<div class="iko-on"><img id="ikoBuyuk" src="${yol(secili, '512.webp')}" alt=""><div><h3 id="ikoAd">${HEP[secili]}</h3><p class="not">Beğendiğine dokun, hemen değişir.</p><button class="cam dugme" data-ayarac>Ayarlar</button></div></div>
 ${GRUP.map(([b, l]) => `<h3>${b}</h3><div class="ikolar" role="group" aria-label="${b}">${l.map(([k, a]) => `<button data-iko="${k}" aria-pressed="${k === secili}"><img src="${yol(k)}" alt="" loading="lazy" width="96" height="96"><span>${a}</span></button>`).join('')}</div>`).join('')}
 <h3>Ana ekrandaki simge</h3><p class="not">Uygulamayı ana ekrana henüz eklemediysen seçtiğin ikonla eklenir. Eklediysen telefon eski simgeyi tutar: önce Ayarlar > Yedek bölümünden yedeğini indir, simgeyi sil, siteyi tarayıcıda açıp ikonu seç ve yeniden ana ekrana ekle. Bildirim açtıysan yeniden açman gerekir.</p>`;
   if (!$('#popup').open) $('#popup').showModal(); $('#popupIc').scrollTop = 0;
@@ -24,5 +24,5 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-iko]'); if (b) { uygula(b.dataset.iko); document.querySelectorAll('[data-iko]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ikoBuyuk').src = yol(secili, '512.webp'); $('#ikoAd').textContent = HEP[secili]; Rade.bildir(HEP[secili] + ' ikonu seçildi'); return; }
   if (e.target.closest('[data-ikoac]')) { $('#ayar').close(); ac(); }
 });
-const adres = () => { if (location.hash === '#ikon') { history.replaceState(null, '', '#piyasa'); ac(); } }; addEventListener('hashchange', adres); adres();
+const adres = () => { if (location.hash === '#ikon') { history.replaceState(null, '', location.pathname); scrollTo(0, 0); ac(); } }; addEventListener('hashchange', adres); adres();
 })();

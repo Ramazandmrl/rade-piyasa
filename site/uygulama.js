@@ -149,7 +149,8 @@ async function guncelle(elle) {
 function durumYaz() {
   if (!uretim) { $('#durum').textContent = 'Veri bekleniyor'; return; }
   const dk = Math.max(0, Math.floor((Date.now() / 1000 - uretim) / 60));
-  $('#durum').textContent = `Veri ${saat(uretim)}, ${dk < 1 ? 'şimdi' : dk < 60 ? dk + ' dk önce' : dk < 1440 ? Math.floor(dk / 60) + ' sa önce' : Math.floor(dk / 1440) + ' gün önce'}${Date.now() - coinZamani < 30000 ? ' · canlı' : ''}`;
+  $('#durum').innerHTML = `v${AYAR.surum} · ${dk < 1 ? 'şimdi' : dk < 60 ? dk + ' dk önce' : dk < 1440 ? Math.floor(dk / 60) + ' sa önce' : Math.floor(dk / 1440) + ' gün önce'}${Date.now() - coinZamani < 30000 ? '<span> · canlı</span>' : ''}`;
+  const z = new Date(uretim * 1000); $('#sonGunc').dateTime = z.toISOString(); $('#sonGunc').textContent = z.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '');
 }
 let bz; function bildir(m) { const b = $('#bildirim'); b.textContent = m; b.classList.add('acik'); clearTimeout(bz); bz = setTimeout(() => b.classList.remove('acik'), 3200); }
 
@@ -517,8 +518,13 @@ function temaUygula() {
 function temaDegis() { kaydet(); temaUygula(); hepsiCiz(); sahneCiz(); }
 const tamHex = n => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = renk('--' + n); return c.fillStyle; };
 function ayarCiz() {
-  $('#ayarTema').querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === D.tema));
-  $('#paletler').innerHTML = Object.entries(PALET).map(([k, [ad, h]]) => { const p = h ? h.split(' ').map(x => '#' + x) : ['#0A1F44', '#00C2FF', '#F5D76A', '#BCA6FF', '#FF7A59', '#34DCC7']; return `<button data-palet="${k}" aria-pressed="${D.palet === k}"><i>${p.map(x => `<u style="background:${x}"></u>`).join('')}</i>${ad}</button>`; }).join('');
+  // Küçük ekran önizlemesi: her tema kendi zemini, kutuları ve düğmesiyle görünür
+  const g = D.tema === 'gece', CANLI = ['#00C2FF', '#F5D76A', '#BCA6FF', '#FF7A59', '#F472B6', '#34DCC7'];
+  const mini = (pal, gece) => { const h = PALET[pal][1], p = h ? h.split(' ').map(x => '#' + x) : ['#0A1F44', '#0D3E7C', '#1579E6', '#00C2FF', '#B9DEFF', '#EAF6FF'], k = h ? [p[2], p[3], p[4], p[3], p[4], p[2]] : CANLI, v = gece ? p[3] : p[2];
+    return `<span class="mini-ekran" style="--mz:${gece ? p[0] : p[5]};--mg:${gece ? p[1] : p[4]};--my:${gece ? p[5] : p[0]};--mv:${v};--mk:${gece ? '#ffffff24' : '#fff'}"><i class="mu"><b></b><u></u></i><i class="mt">${k.map(x => `<b style="background:${x}"></b>`).join('')}</i><i class="mc"><svg viewBox="0 0 100 26" preserveAspectRatio="none"><path d="M2 21 18 15 32 18 48 9 64 13 80 5 98 3"/></svg></i></span>`; };
+  $('#ayarTema').innerHTML = [['gece', 'Gece', 'Koyu zemin'], ['gunduz', 'Gündüz', 'Açık zemin']].map(([k, a, n]) => `<button data-v="${k}" aria-pressed="${D.tema === k}">${mini(D.palet, k === 'gece')}<span><b>${a}</b><small>${n}</small></span></button>`).join('');
+  $('#surum').textContent = `Rade Piyasa, sürüm ${AYAR.surum} (${AYAR.surumTarihi})`;
+  $('#paletler').innerHTML = Object.entries(PALET).map(([k, [ad]]) => `<button data-palet="${k}" aria-pressed="${D.palet === k}">${mini(k, g)}<span><b>${ad}</b></span></button>`).join('');
   $('#renkler').innerHTML = RENKLER.map(([k, ad]) => `<label><input type="color" data-renk="${k}" value="${tamHex(k)}"><span>${ad}</span></label>`).join('');
   document.querySelectorAll('[data-kaynak]').forEach(s => { s.value = D.kaynak[s.dataset.kaynak]; });
   $('#kaynakDurum').textContent = `Şu an: site verisi ${uretim ? saat(uretim) : '–'}${disSaat ? `, piyasa fiyatı ${saat(disSaat)}` : ''}${coinZamani ? `, coin ${saat(coinZamani / 1000)}` : ''}${disTcmb ? `, TCMB ${disTcmb}` : ''}.`;
@@ -527,6 +533,8 @@ $('#yedekAl').onclick = () => { const a = document.createElement('a'); a.href = 
 $('#yedekYukle').onclick = () => $('#yedekDosya').click();
 $('#yedekDosya').onchange = async e => { try { const y = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(y.liste) || !y.klasor || typeof y.klasor !== 'object') throw 0; Object.assign(D, y); kaydet(); location.reload(); } catch { bildir('Bu dosya bir Rade Piyasa yedeği değil'); } e.target.value = ''; };
 $('#ayarAc').onclick = () => { ayarCiz(); $('#ayar').showModal(); }; $('#ayarKapat').onclick = () => $('#ayar').close();
+$('#logo').onclick = () => { const a = $('.ust').classList.toggle('adli'); $('#logo').setAttribute('aria-expanded', a); };
+document.addEventListener('click', e => { if (e.target.closest('[data-ayarac]')) { $('#popup').close(); $('#ayarAc').click(); } });
 $('#ayar').addEventListener('click', e => {
   if (e.target === $('#ayar')) return $('#ayar').close(); const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.palet) { D.palet = b.dataset.palet; D.renkler = {}; } else if (b.dataset.v) D.tema = b.dataset.v; else if (b.id === 'renkSifirla') { D.palet = 'canli'; D.renkler = {}; } else return; temaDegis(); ayarCiz();

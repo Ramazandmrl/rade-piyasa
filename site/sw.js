@@ -1,5 +1,5 @@
 // Önce internet, olmazsa son kaydedilen: çevrimdışıyken de son veriler görünür.
-const AD = 'rade-piyasa-5';
+const AD = 'rade-piyasa-6';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(k => Promise.all(k.filter(x => x.startsWith('rade-piyasa-') && x !== AD).map(x => caches.delete(x)))).then(() => self.clients.claim())));
