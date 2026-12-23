@@ -17,6 +17,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   yayin:
+    # Gizli (Private) depoda ücretsiz Actions dakikası sınırlıdır; kotayı bitirmemek için
+    # otomatik döngü yalnız herkese açık depoda çalışır. Elle ve kod yüklenince her zaman çalışır.
+    if: github.event_name != 'schedule' || !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -85,7 +88,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Gündüz sıradaki turu başlat
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && !github.event.repository.private
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
